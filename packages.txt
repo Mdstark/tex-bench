@@ -7,7 +7,6 @@
 elsarticle
 els-cas-templates
 ieeetran
-ascelike-new
 ascelike
 revtex
 achemso
@@ -17,7 +16,6 @@ mhchem
 chemgreek
 physics
 thmtools
-nicematrix
 algorithms
 algorithmicx
 algorithm2e

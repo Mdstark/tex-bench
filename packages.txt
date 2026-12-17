@@ -1,0 +1,44 @@
+# Extra LaTeX packages to add from CTAN, one per line.
+# Use the TeX Live name, shown on a package's ctan.org page as
+# "Contained in: TeX Live as ...". Push a change here and the site rebuilds.
+# Packages that other packages need are not added automatically.
+
+# Journal and report classes
+elsarticle
+els-cas-templates
+ieeetran
+ascelike-new
+ascelike
+revtex
+achemso
+
+# Math, science and algorithms
+mhchem
+chemgreek
+physics
+thmtools
+nicematrix
+algorithms
+algorithmicx
+algorithm2e
+ifoddpage
+doublestroke
+bbm
+bbm-macros
+
+# Fonts
+newtx
+kastrup
+fontaxes
+mnsymbol
+fourier
+
+# Bibliography styles
+apacite
+biblatex-apa
+biblatex-ieee
+
+# Languages
+babel-spanish
+babel-hebrew
+cjhebrew

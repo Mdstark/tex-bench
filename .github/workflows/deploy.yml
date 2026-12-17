@@ -1,0 +1,50 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # TeX Live is rebuilt only when packages.txt or the script changes.
+      - id: texlive
+        uses: actions/cache/restore@v4
+        with:
+          path: public/texlive
+          key: texlive-${{ hashFiles('packages.txt', 'scripts/build-texlive.mjs') }}
+      - if: steps.texlive.outputs.cache-hit != 'true'
+        id: build
+        run: npm run texlive
+      # Skip caching when a package could not be fetched, so the next run retries it.
+      - if: steps.build.outputs.complete == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: public/texlive
+          key: ${{ steps.texlive.outputs.cache-primary-key }}
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: pages
+        uses: actions/deploy-pages@v4
